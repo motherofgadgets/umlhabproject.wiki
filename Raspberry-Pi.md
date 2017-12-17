@@ -9,7 +9,7 @@ The main navigation computer for the payload is a Raspberry Pi 2 Model B. Its op
 
 It can be difficult to obtain all the requirements to operate the Raspberry Pi on a regular basis, so we set up a way to remote in to the hard drive from a laptop computer, so that the monitor, keyboard, and mouse are not needed. To learn how to use the remote connection, read the Remoting section.
 
-##Using the Raspberry Pi
+## Using the Raspberry Pi
 
 There are two ways to operate the Raspberry Pi using a graphical interface. Operating the Raspberry Pi directly requires more peripherals, but is easy to connect. Operating the Raspberry Pi remotely requires less hardware and is more suitable for use in the field, but requires a one-time setup from the computer you will be using to remote connect to the Pi.
 
