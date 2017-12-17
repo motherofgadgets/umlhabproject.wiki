@@ -1,4 +1,10 @@
 # Linux 
+
+* [Overview](#overview)
+* [Permissions / sudo command](#permissions-sudo-command)
+* [Terminal Commands](#terminal-commands)
+* [Installing packages](#installing-packages)
+
 ## Overview
 Linux is an open-source operating system that emphasizes efficiency and user customization. There are many different kinds of Linux Operating Systems (called “distributions” or “distros”) depending on what the system is intended to be used for. Raspberry Pi runs on a distro called Raspbian, which is based on Debian. Each major update of Debian is named after a Toy Story character, such as Wheezy, Stretch, Sid. The version we are using is Jessie.
 
