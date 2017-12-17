@@ -10,6 +10,7 @@ The main navigation computer for the payload is a Raspberry Pi 2 Model B. Its op
 It can be difficult to obtain all the requirements to operate the Raspberry Pi on a regular basis, so we set up a way to remote in to the hard drive from a laptop computer, so that the monitor, keyboard, and mouse are not needed. To learn how to use the remote connection, read the Remoting section.
 
 ##Using the Raspberry Pi
+
 There are two ways to operate the Raspberry Pi using a graphical interface. Operating the Raspberry Pi directly requires more peripherals, but is easy to connect. Operating the Raspberry Pi remotely requires less hardware and is more suitable for use in the field, but requires a one-time setup from the computer you will be using to remote connect to the Pi.
 
 Directly operating the Raspberry Pi requires the following:
@@ -61,6 +62,7 @@ While it is possible to obtain the Pi’s IP address remotely, it is much easier
 For Linux
 1. Open your Network Connections and edit your ethernet connection.
 2. Under the IPv4 Settings Tab, in the drop-down menu labelled Method: select Shared to other computers.
+
 [[images/LinuxWiredConnection.png]]
 
 **For Windows:**
@@ -68,6 +70,7 @@ For Linux
 2. Select the new Ethernet connection
 3. Select Properties, then the Sharing Tab
 4. Check the checkbox next to “Allow other network users to connect through this computer’s Internet connection”
+
 [[images/allow sharing.PNG]]
 
 ### 3. VNC Viewer
