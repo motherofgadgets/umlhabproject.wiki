@@ -61,13 +61,14 @@ While it is possible to obtain the Pi’s IP address remotely, it is much easier
 For Linux
 1. Open your Network Connections and edit your ethernet connection.
 2. Under the IPv4 Settings Tab, in the drop-down menu labelled Method: select Shared to other computers.
+[[images/LinuxWiredConnection.png]]
 
 **For Windows:**
 1. Open the Network & Sharing Center
 2. Select the new Ethernet connection
 3. Select Properties, then the Sharing Tab
 4. Check the checkbox next to “Allow other network users to connect through this computer’s Internet connection”
-
+[[images/allow sharing.PNG]]
 
 ### 3. VNC Viewer
 1. Download VNC Viewer for your OS: https://www.realvnc.com/en/connect/download/viewer/(Do not worry about downloading VNC Connect on the Raspberry Pi, that comes standard with Raspbian.)
@@ -94,13 +95,14 @@ You will need:
 3. Insert adapter with microSD card
 4. Find the letter drive of the microSD card with File Explorer
 5. In Disk Imager, click the blue folder icon and select the destination to save your backup image
+[[images/sdbackup2_large.png]]
 6. To the right of the blue folder, select the letter drive for the microSD card
 7. Click the Read Button
 8. Use 7-zip to compress image file (using DEFLATE compression)
 **For Linux Users:**
 1. Insert adapter with microSD card
 2. Find the /dev name of the drive (terminal command: lsblk, usually it’s a name like sdb.) If it’s not clear which is the microSD card, try ejecting the SD card, running lsblk, then inserting it again and seeing what changes. The drive has two partitions, so make sure you choose the base name. (Example: choose sdb, not sdb1 or sdb2.)
-
+[[images/lsblk.png]]
 3. Enter terminal command:   sudo dd bs=4M if=/dev/<name> status=progress | gzip > <chosen name of img file>.img.gz
 (This will take some time. Please be patient.)
 
@@ -121,5 +123,5 @@ Etcher is an open-source cross-platform application that can burn images to SD a
 Command Line option for Linux Users:
 1. Insert adapter with microSD card
 2. Find the /dev name of the drive (use terminal command: lsblk, usually it’s a name like sdb.) If it’s not clear which is the microSD card, try ejecting the SD card, running lsblk, then inserting it again and seeing what changes. The drive has two partitions, so make sure you choose the base name. (Example: choose sdb, not sdb1 or sdb2.)
-
+[[images/lsblk.png]]
 3. Enter terminal command:   gunzip --stdout <chosen name of img file>.img.gz | sudo dd bs=4M of=/dev/<name>  status=progress
