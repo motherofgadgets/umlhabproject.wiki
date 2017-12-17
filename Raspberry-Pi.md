@@ -55,6 +55,7 @@ While it is possible to obtain the Pi’s IP address remotely, it is much easier
 4. Ping your IP Address, except replace the last set of digits with 255, for example: if your IP address is 192.168.137.1, enter: ping 192.168.137.255
 5. Enter command arp -a
 6. The IP address for the raspberry pi will appear with a type designation of dynamic.
+[[images/ping.PNG]]
 
 ### 2. Share your Internet Connection
 For Linux
