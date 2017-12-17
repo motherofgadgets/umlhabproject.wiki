@@ -1,5 +1,7 @@
 # Software 
 [Installation](#installation)
+[Python](#python)
+[Software Description](#software_description)
 
 ## Installation
 The HAB software mainly consists of a collection of Python scripts, so it does not need to be installed the way a traditional software application would be. The scripts are saved to the Raspberry Pi Desktop with the following file structure:
@@ -30,7 +32,7 @@ Python is fairly easy to learn. If you are an absolute beginner to Python or to 
 https://www.codecademy.com/learn/learn-python
 https://wiki.python.org/moin/BeginnersGuide/NonProgrammers
 
-## External libraries
+### External libraries
 Most of the libraries used in the HAB software come standard with Python, except for the following:
 GPSD Library: Obtains coordinates from the GPS HAT. http://catb.org/gpsd
 
