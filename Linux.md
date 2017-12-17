@@ -1,7 +1,7 @@
 # Linux 
 
 * [Overview](#overview)
-* [Permissions / sudo command](#permissions-sudo-command)
+* [Permissions / sudo command](#permissions--sudo-command)
 * [Terminal Commands](#terminal-commands)
 * [Installing packages](#installing-packages)
 
