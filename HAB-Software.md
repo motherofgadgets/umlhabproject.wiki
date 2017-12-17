@@ -2,18 +2,18 @@
 ## Installation
 The HAB software mainly consists of a collection of Python scripts, so it does not need to be installed the way a traditional software application would be. The scripts are saved to the Raspberry Pi Desktop with the following file structure:
 
-/home/pi/Desktop/habLauncher.sh
-/home/pi/Desktop/logs
-/home/pi/Desktop/hab
-/home/pi/Desktop/hab/position_logs
-/home/pi/Desktop/hab/sensor_logs
-/home/pi/Desktop/hab/aprs.py
-/home/pi/Desktop/hab/config.ini
-/home/pi/Desktop/hab/cutter.py
-/home/pi/Desktop/hab/hab.py
-/home/pi/Desktop/hab/position.py
-/home/pi/Desktop/hab/pos_logger.py
-/home/pi/Desktop/hab/sensors.py
+* /home/pi/Desktop/habLauncher.sh
+* /home/pi/Desktop/logs
+* /home/pi/Desktop/hab
+* /home/pi/Desktop/hab/position_logs
+* /home/pi/Desktop/hab/sensor_logs
+* /home/pi/Desktop/hab/aprs.py
+* /home/pi/Desktop/hab/config.ini
+* /home/pi/Desktop/hab/cutter.py
+* /home/pi/Desktop/hab/hab.py
+* /home/pi/Desktop/hab/position.py
+* /home/pi/Desktop/hab/pos_logger.py
+* /home/pi/Desktop/hab/sensors.py
 
 
 In order to run at startup, the Pi’s crontab file was edited to add _“@reboot sh /home/pi/Desktop/habLauncher.sh >/home/pi/Desktop/logs/chronlog 2>&1”_
@@ -35,16 +35,24 @@ GPSD Library: Obtains coordinates from the GPS HAT. http://catb.org/gpsd
 ## Software description
 The HAB software consists of seven classes within six modules. Each class (except for hab.py) runs in its own thread, meaning that the Raspberry Pi CPU seems to process them simultaneously. This way, they can share the same information with each other, and it is easier to add a new software module.
 
+[[images/Activity.png]]
+
 ## Software Class Descriptions and Flowcharts
 **Position and PositionHelper:** These classes are located in the same script file in order to more easily share information. The Position class uses the GPSd library to poll the GPS Hat continuously, ensuring that it does not get backed up. The Position Helper class obtains a new position on a time interval specified by the user and then puts that data into Queues to be processed by the APRS, PosLogger, and Cutter classes.
 
+[[images/position.png]]
 
 **APRS:** The APRS class waits indefinitely for a position to be sent through its Queue. Once received, the APRS class formats the position data into an APRS string, converts the string into a .wav file, and plays the .wav file through the audio jack to the Baofeng, which broadcasts this sound. To terminate, a value of None is placed in the Queue, which signals to the APRS class to terminate.
 
+[[images/aprs.png]]
 
 **Cutter:** The Cutter class waits indefinitely for a position to be sent through its Queue. Once received, the Cutter class checks the position to see if it is out of user-specified boundaries. If so, a signal of ‘1’ is sent to the cutter circuit to activate it. To terminate, a value of None is placed in the Queue, which signals to the Cutter class to terminate.
 
+[[images/cutter.png]]
+
 **PosLogger:** The PosLogger class waits indefinitely for a position to be sent through its Queue. Once received, the PosLogger class creates a string with the position information and adds that string to an array called batch_data. Once the user-specified number of array elements has been reached, the batch_data strings are written out to the log file. To terminate, a value of None is placed in the Queue, which signals to the PosLogger class to terminate.
+
+[[images/logger.png]]
 
 ## Module Communication
 As you can see from the diagrams, the Cutter, PosLogger, and Aprs modules all need to know the current position coordinates. This could be simply passed as a variable, but when modules are multi-threaded, sometimes two modules could try to access the same data while another module is still writing to it, leading to modules not getting the same data or running into an error. 
@@ -85,6 +93,7 @@ The Arduino Nano for the cutter circuit is currently loaded with the software it
 ## Software Configuration
 Several options for the HAB software are configurable, such as the frequency with which position data is gathered and logged, and the boundary coordinates for the cutter circuit. We put these in a config file, so you can change your settings in a central location without having to go hunting through all the scripts for variables.
 
+[[images/config.png]]
 
 **A note about the position data:** Originally, the software was set to obtain gps coordinates every five seconds, but it took the aprs module about 20 seconds to create the sound file to broadcast. In tests, this caused the software to stop broadcasting position data after a while.
 
