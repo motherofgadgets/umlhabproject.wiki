@@ -1,11 +1,12 @@
 # Software 
 [Installation](#installation)
-
 [Python](#python)
-
 [HAB Software](#software-description)
-
 [Class Descriptions and Flowcharts](#software-class-descriptions-and-flowcharts)
+[Module Communication](#module-communication)
+[How to Add New Software Modules](#how-to-add-new-software-modules)
+[Arduino Code](#arduino-code)
+[Software Configuration](#software-configuration)
 
 ## Installation
 The HAB software mainly consists of a collection of Python scripts, so it does not need to be installed the way a traditional software application would be. The scripts are saved to the Raspberry Pi Desktop with the following file structure:
